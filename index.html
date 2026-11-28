@@ -15,7 +15,7 @@ document.documentElement.dataset.theme=t})();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
 <header class="bar">
@@ -37,6 +37,17 @@ document.documentElement.dataset.theme=t})();
   <p class="lead" data-i18n="hero.title">Del botón en React a la base de datos.</p>
   <p class="actions"><a class="btn" href="#skills" data-i18n="hero.projects">Ver proyectos</a><a class="more" href="#contact" data-i18n="nav.hire">Contrátame</a></p>
   <div class="stage"><img src="assets/hola.png" width="420" height="420" alt="Memoji de Cristian saludando" data-i18n-alt="alt.hola"></div>
+</section>
+
+<section id="skills" data-view="skills" class="wrap block">
+  <h2 class="title" data-i18n="skills.title">Lo que sé hacer.</h2>
+  <div class="bento">
+    <div class="tile wide"><p class="kicker">Backend</p><h3 data-i18n="skills.back">APIs claras y bien estructuradas.</h3><p class="muted">C#, Java, ASP.NET Core, EF Core, LINQ, JWT, Swagger / OpenAPI, xUnit</p></div>
+    <div class="tile art"><div><p class="kicker" data-i18n="skills.how">Cómo trabajo</p><h3>Clean Architecture + SOLID.</h3></div><img src="assets/idea.png" width="420" height="420" alt="Memoji de Cristian con una idea" data-i18n-alt="alt.idea" loading="lazy"></div>
+    <div class="tile"><p class="kicker">Frontend</p><h3 data-i18n="skills.front">Interfaces que se entienden.</h3><p class="muted">React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, Bootstrap, Jest, React Testing Library, HTML, CSS</p></div>
+    <div class="tile"><p class="kicker" data-i18n="toolbox.more">Datos y nube</p><h3 data-i18n="skills.data">De los datos al despliegue.</h3><p class="muted">PostgreSQL, MySQL, Docker, GitHub Actions, Azure, Linux, Git, Postman</p></div>
+    <div class="tile art"><div><p class="kicker" data-i18n="skills.now">Ahora</p><h3 data-i18n="skills.learn">Aprendiendo Azure, pruebas y CI/CD.</h3></div><img src="assets/sonrisa.png" width="420" height="420" alt="Memoji de Cristian sonriendo" data-i18n-alt="alt.sonrisa" loading="lazy"></div>
+  </div>
 </section>
 
 <section class="showcase" data-view="skills">
@@ -104,17 +115,6 @@ document.documentElement.dataset.theme=t})();
       </div>
       <span id="carousel-status" class="sr" role="status" aria-live="polite"></span>
     </div>
-  </div>
-</section>
-
-<section id="skills" data-view="skills" class="wrap block">
-  <h2 class="title" data-i18n="skills.title">Lo que sé hacer.</h2>
-  <div class="bento">
-    <div class="tile wide"><p class="kicker">Backend</p><h3 data-i18n="skills.back">APIs claras y bien estructuradas.</h3><p class="muted">C#, Java, ASP.NET Core, EF Core, LINQ, JWT, Swagger / OpenAPI, xUnit</p></div>
-    <div class="tile art"><div><p class="kicker" data-i18n="skills.how">Cómo trabajo</p><h3>Clean Architecture + SOLID.</h3></div><img src="assets/idea.png" width="420" height="420" alt="Memoji de Cristian con una idea" data-i18n-alt="alt.idea" loading="lazy"></div>
-    <div class="tile"><p class="kicker">Frontend</p><h3 data-i18n="skills.front">Interfaces que se entienden.</h3><p class="muted">React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, Bootstrap, Jest, React Testing Library, HTML, CSS</p></div>
-    <div class="tile"><p class="kicker" data-i18n="toolbox.more">Datos y nube</p><h3 data-i18n="skills.data">De los datos al despliegue.</h3><p class="muted">PostgreSQL, MySQL, Docker, GitHub Actions, Azure, Linux, Git, Postman</p></div>
-    <div class="tile art"><div><p class="kicker" data-i18n="skills.now">Ahora</p><h3 data-i18n="skills.learn">Aprendiendo Azure, pruebas y CI/CD.</h3></div><img src="assets/sonrisa.png" width="420" height="420" alt="Memoji de Cristian sonriendo" data-i18n-alt="alt.sonrisa" loading="lazy"></div>
   </div>
 </section>
 
@@ -205,6 +205,6 @@ document.documentElement.dataset.theme=t})();
 </main>
 <footer class="wrap">© 2026 Cristian Morales</footer>
 <script src="feedback-config.js?v=1"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

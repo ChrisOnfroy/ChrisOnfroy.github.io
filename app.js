@@ -180,12 +180,21 @@ function showView() {
     if (a.hash === '#' + view) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  root.classList.toggle('tech-view', view === 'skills');
+  setBarHeight();
   const navigate = () => {
     if (id === 'contact') document.getElementById('contact').scrollIntoView({ block: 'start', behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
   navigate(); requestAnimationFrame(navigate);
 }
+// Alto real de la barra, para que cada parte de Tecnologías llene el resto de la pantalla
+const bar = document.querySelector('.bar');
+function setBarHeight() {
+  const fixed = getComputedStyle(bar).position === 'sticky';
+  root.style.setProperty('--bar-h', (fixed ? bar.offsetHeight : 0) + 'px');
+}
+new ResizeObserver(setBarHeight).observe(bar);
 addEventListener('hashchange', showView);
 addEventListener('load', showView);
 showView();

@@ -348,3 +348,11 @@ nav{gap:1.1rem}
 .links a.live{background:var(--blue);color:#fff;border-radius:99px;padding:.4rem 1.1rem}.links a.live::after{content:" ↗"}
 .big{grid-column:1/-1}.big h3{font-size:2.5rem}
 @media(max-width:52rem){#projects .grid{grid-template-columns:1fr}}
+
+/* Tecnologías: una parte por pantalla, en orden: habilidades, destacados y proyectos */
+html.tech-view{scroll-snap-type:y proximity;scroll-padding-top:var(--bar-h,5rem)}
+.tech-view #skills,.tech-view .showcase,.tech-view #projects{min-height:calc(100vh - var(--bar-h,5rem));min-height:calc(100svh - var(--bar-h,5rem));scroll-snap-align:start}
+.tech-view #skills{display:flex;flex-direction:column;justify-content:center;padding-block:2rem}
+.tech-view .showcase{display:flex;flex-direction:column;justify-content:center}
+@media (min-width:62rem){.tech-view .showcase{flex-direction:row;height:calc(100vh - var(--bar-h,5rem));height:calc(100svh - var(--bar-h,5rem))}}
+.tech-view #projects{padding-block:3rem 5rem}
