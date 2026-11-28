@@ -66,6 +66,7 @@ Object.assign(es, {
   'feedback.success':'Tu feedback ya es público.',
   'feedback.submitError':'No se pudo publicar tu feedback. Inténtalo de nuevo.'
 });
+Object.assign(en, {'live':'Live demo','alt.shot.firmeza':'Main screen of Firmeza','alt.shot.skillhub':'Main screen of SkillHub','alt.shot.classtrack':'Main screen of ClassTrack','alt.shot.emotians':'Main screen of Emotians','alt.shot.canchero':'Main screen of Canchero','alt.shot.tasks':'Main screen of Proyectandtask'});
 const dict = { es, en };
 const root = document.documentElement;
 const langBtn = document.getElementById('lang');

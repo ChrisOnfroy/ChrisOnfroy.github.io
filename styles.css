@@ -337,3 +337,14 @@ nav{gap:1.1rem}
  .edu-card{padding:1rem .85rem .85rem}.m-edu{width:8.5rem}
  .cert-card{padding:1.25rem .85rem .85rem}.m-cert{width:8rem}
 }
+
+/* Proyectos con captura de cada página */
+#projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project{padding:0;overflow:hidden;align-items:stretch}
+.shot{margin:1.25rem 1.25rem 0;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.chrome{display:flex;gap:.35rem;padding:.55rem .8rem;border-bottom:1px solid var(--line)}.chrome i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line)}
+.pic{aspect-ratio:1920/916;background:var(--tile)}.pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pic span{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 1.6rem ui-monospace,monospace;color:var(--muted)}.body{padding:1.5rem 2rem 2rem;display:flex;flex-direction:column;align-items:flex-start;flex:1}.body>p:not(.links){color:var(--muted);margin-top:.6rem}.body .links{align-items:center}
+.links a.live{background:var(--blue);color:#fff;border-radius:99px;padding:.4rem 1.1rem}.links a.live::after{content:" ↗"}
+.big{grid-column:1/-1}.big h3{font-size:2.5rem}
+@media(max-width:52rem){#projects .grid{grid-template-columns:1fr}}
