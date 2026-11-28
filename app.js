@@ -181,6 +181,7 @@ function showView() {
     else a.removeAttribute('aria-current');
   });
   root.classList.toggle('tech-view', view === 'skills');
+  root.classList.toggle('home-view', view === 'top');
   setBarHeight();
   const navigate = () => {
     if (id === 'contact') document.getElementById('contact').scrollIntoView({ block: 'start', behavior: 'instant' });
