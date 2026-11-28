@@ -356,3 +356,11 @@ html.tech-view{scroll-snap-type:y proximity;scroll-padding-top:var(--bar-h,5rem)
 .tech-view .showcase{display:flex;flex-direction:column;justify-content:center}
 @media (min-width:62rem){.tech-view .showcase{flex-direction:row;height:calc(100vh - var(--bar-h,5rem));height:calc(100svh - var(--bar-h,5rem))}}
 .tech-view #projects{padding-block:3rem 5rem}
+
+/* Habilidades: las dos tarjetas con memoji llenan la fila y la imagen nunca se recorta */
+@media (min-width:52.01rem){
+ #skills .bento>.wide+.art{grid-column:1/span 3}
+ #skills .bento>.tile:last-child{grid-column:4/span 3}
+ #skills .bento>.art>div{min-width:min-content}
+ #skills .bento>.art img{flex:0 1 12rem;width:12rem;min-width:0}
+}
