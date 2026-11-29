@@ -1,5 +1,5 @@
 const en = {
-  'feedback.title':'Feedback.','feedback.lead':'Share your experience. Once submitted, it will be visible to everyone.','feedback.open':'Leave a comment','feedback.formTitle':'Leave your comment','feedback.close':'Close comment form','feedback.name':'Your name','feedback.role':'Context (optional)','feedback.msg':'Your feedback','feedback.public':'I understand my name and feedback will be published immediately.','feedback.submit':'Publish feedback','feedback.loading':'Loading feedback…','feedback.empty':'No feedback yet. Be the first to share your experience.','feedback.unavailable':'The public feedback board is not connected yet.','feedback.error':'Could not load feedback. Please try again later.','feedback.success':'Your feedback is now public.','feedback.submitError':'Could not publish your feedback. Please try again.',
+  'feedback.title':'Feedback.','feedback.lead':'Share your experience. Once submitted, it will be visible to everyone.','feedback.open':'Leave a comment','feedback.formTitle':'Leave your comment','feedback.close':'Close comment form','feedback.name':'Your name','feedback.role':'Your role','feedback.roleHint':'E.g. Team Leader or Frontend Developer','feedback.msg':'Your feedback','feedback.public':'I understand my name, role and feedback will be published immediately.','feedback.submit':'Publish feedback','feedback.loading':'Loading feedback…','feedback.empty':'No feedback yet. Be the first to share your experience.','feedback.unavailable':'The public feedback board is not connected yet.','feedback.error':'Could not load feedback. Please try again later.','feedback.success':'Your feedback is now public.','feedback.submitError':'Could not publish your feedback. Please try again.',
   'nav.edu':'Education',
   'exp.title':'Where I have worked.',
   'exp.role':'Backend Developer (College Trainee)',
@@ -55,6 +55,7 @@ alts.forEach(n => { es[n.dataset.i18nAlt] = n.alt; });
 Object.assign(es, {'carousel.label':'Proyectos destacados','carousel.choose':'Elegir proyecto','carousel.prev':'Proyecto anterior','carousel.next':'Proyecto siguiente','carousel.project':'Proyecto'});
 Object.assign(en, {'alt.hola':"Cristian's memoji waving",'alt.laptop':"Cristian's memoji coding on a laptop",'alt.idea':"Cristian's memoji having an idea",'alt.sonrisa':"Cristian's memoji smiling",'alt.gesto':"Cristian's memoji making a finger heart",'alt.gracias':"Cristian's memoji making a heart with both hands"});
 Object.assign(es, {
+  'feedback.roleHint':'Ej.: Team Leader o Frontend Developer',
   'feedback.title':'Comentarios.',
   'feedback.open':'Dejar comentario',
   'feedback.formTitle':'Deja tu comentario',
@@ -91,6 +92,7 @@ function render() {
     n.setAttribute('aria-label', dict[lang][n.dataset.i18nAriaLabel]);
   });
   alts.forEach(n => { n.alt = dict[lang][n.dataset.i18nAlt]; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(n => { n.placeholder = dict[lang][n.dataset.i18nPlaceholder]; });
   langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
   langBtn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
   document.querySelector('meta[name="description"]').content = lang === 'es'
@@ -241,19 +243,19 @@ function renderFeedback(items) {
   items.forEach(item => {
     const card = document.createElement('article');
     card.className = 'tile feedback-card';
-    const quote = document.createElement('blockquote');
-    quote.textContent = item.message;
-    const caption = document.createElement('p');
-    caption.className = 'feedback-author';
+    const author = document.createElement('header');
+    author.className = 'feedback-author';
     const name = document.createElement('strong');
     name.textContent = item.name;
-    caption.append(name);
+    author.append(name);
     if (item.relationship) {
-      const relation = document.createElement('span');
-      relation.textContent = ' · ' + item.relationship;
-      caption.append(relation);
+      const role = document.createElement('span');
+      role.textContent = item.relationship;
+      author.append(role);
     }
-    card.append(quote, caption);
+    const quote = document.createElement('blockquote');
+    quote.textContent = item.message;
+    card.append(author, quote);
     feedbackList.append(card);
   });
 }
@@ -286,10 +288,10 @@ feedbackForm.addEventListener('submit', async event => {
   const values = new FormData(feedbackForm);
   const payload = {
     name: String(values.get('name') || '').trim(),
-    relationship: String(values.get('relationship') || '').trim() || null,
+    relationship: String(values.get('relationship') || '').trim(),
     message: String(values.get('message') || '').trim()
   };
-  if (!payload.name || !payload.message) return;
+  if (!payload.name || !payload.relationship || !payload.message) return;
 
   submitButton.disabled = true;
   setFeedbackStatus('feedback.loading');

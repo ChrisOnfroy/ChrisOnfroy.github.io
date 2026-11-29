@@ -15,7 +15,7 @@ document.documentElement.dataset.theme=t})();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
 <header class="bar">
@@ -193,10 +193,10 @@ document.documentElement.dataset.theme=t})();
       <button class="feedback-close" type="button" data-i18n-aria-label="feedback.close"><span aria-hidden="true">×</span></button>
     </div>
     <form id="feedback-form" class="feedback-form">
-      <label><span data-i18n="feedback.name">Tu nombre</span><input name="name" required maxlength="80" autocomplete="name"></label>
-      <label><span data-i18n="feedback.role">Contexto (opcional)</span><input name="relationship" maxlength="120"></label>
+      <label><span data-i18n="feedback.name">Tu nombre</span><input name="name" required pattern=".*\S.*" maxlength="80" autocomplete="name"></label>
+      <label><span data-i18n="feedback.role">Tu rol</span><input name="relationship" required pattern=".*\S.*" maxlength="120" autocomplete="organization-title" placeholder="Ej.: Team Leader o Frontend Developer" data-i18n-placeholder="feedback.roleHint"></label>
       <label><span data-i18n="feedback.msg">Tu feedback</span><textarea name="message" rows="5" required maxlength="1000"></textarea></label>
-      <label class="feedback-consent"><input name="public" type="checkbox" required><span data-i18n="feedback.public">Entiendo que mi nombre y feedback se publicarán inmediatamente.</span></label>
+      <label class="feedback-consent"><input name="public" type="checkbox" required><span data-i18n="feedback.public">Entiendo que mi nombre, rol y feedback se publicarán inmediatamente.</span></label>
       <p class="actions"><button class="btn" type="submit" data-i18n="feedback.submit">Publicar feedback</button></p>
       <p id="feedback-status" class="hint" role="status"></p>
     </form>
@@ -207,6 +207,6 @@ document.documentElement.dataset.theme=t})();
 </main>
 <footer class="wrap">© 2026 Cristian Morales</footer>
 <script src="feedback-config.js?v=1"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -406,3 +406,24 @@ html.home-view{scroll-snap-type:y proximity;scroll-padding-top:var(--bar-h,5rem)
  .home-view .duo .feedback-author{margin-top:.4rem;font-size:.85rem}
  .home-view .duo .feedback-open{margin-top:1.25rem}
 }
+
+/* Cada comentario: nombre, rol debajo y luego el mensaje; en 1x2 dentro de Comentarios */
+.feedback-card{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.feedback-card .feedback-author{display:flex;flex-direction:column;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.feedback-author strong{color:var(--text)}
+.feedback-author span{font-size:.85rem;color:var(--muted)}
+.feedback-card blockquote{max-height:9.5rem;overflow-y:auto}
+@media (min-width:62rem){
+ .home-view .duo .feedback-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-view .duo .feedback-list>.hint{grid-column:1/-1;text-align:center}
+}
+/* Poca altura: caben las dos filas; los mensajes largos se desplazan dentro de su tarjeta */
+@media (min-width:62rem) and (max-height:48rem){
+ .home-view .duo>.feedback{padding-block:1rem}
+ .home-view .duo>.feedback .title{font-size:2.25rem}
+ .home-view .duo>.feedback .lead{font-size:.9rem;margin-top:.3rem}
+ .home-view .duo .feedback-list{max-height:calc(100svh - 17rem);margin-top:.75rem}
+ .home-view .duo .feedback-card{padding:.7rem .9rem;gap:.4rem}
+ .home-view .duo .feedback-card blockquote{max-height:4.4rem;font-size:.9rem}
+ .home-view .duo .feedback-open{margin-top:.75rem;padding:.55rem 1.2rem}
+}
