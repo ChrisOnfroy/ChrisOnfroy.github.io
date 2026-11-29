@@ -184,7 +184,7 @@ document.documentElement.dataset.theme=t})();
 
 <section id="feedback" data-view="top" class="wrap block feedback">
   <h2 class="title" data-i18n="feedback.title">Feedback.</h2>
-  <p class="lead" data-i18n="feedback.lead">Comparte tu experiencia. Al enviarlo, será visible para todos.</p>
+  <p class="lead" data-i18n="feedback.lead">Comparte tu experiencia. Se publicará cuando sea aprobada.</p>
   <div id="feedback-list" class="feedback-list" aria-live="polite"></div>
   <button id="feedback-open" class="btn feedback-open" type="button" data-i18n="feedback.open">Dejar comentario</button>
   <dialog id="feedback-dialog" class="feedback-island" aria-labelledby="feedback-dialog-title">
@@ -196,8 +196,8 @@ document.documentElement.dataset.theme=t})();
       <label><span data-i18n="feedback.name">Tu nombre</span><input name="name" required pattern=".*\S.*" maxlength="80" autocomplete="name"></label>
       <label><span data-i18n="feedback.role">Tu rol</span><input name="relationship" required pattern=".*\S.*" maxlength="120" autocomplete="organization-title" placeholder="Ej.: Team Leader o Frontend Developer" data-i18n-placeholder="feedback.roleHint"></label>
       <label><span data-i18n="feedback.msg">Tu feedback</span><textarea name="message" rows="5" required maxlength="1000"></textarea></label>
-      <label class="feedback-consent"><input name="public" type="checkbox" required><span data-i18n="feedback.public">Entiendo que mi nombre, rol y feedback se publicarán inmediatamente.</span></label>
-      <p class="actions"><button class="btn" type="submit" data-i18n="feedback.submit">Publicar feedback</button></p>
+      <label class="feedback-consent"><input name="public" type="checkbox" required><span data-i18n="feedback.public">Acepto que mi nombre, rol y feedback se publiquen si son aprobados.</span></label>
+      <p class="actions"><button class="btn" type="submit" data-i18n="feedback.submit">Enviar comentario</button></p>
       <p id="feedback-status" class="hint" role="status"></p>
     </form>
   </dialog>
@@ -207,6 +207,6 @@ document.documentElement.dataset.theme=t})();
 </main>
 <footer class="wrap">© 2026 Cristian Morales</footer>
 <script src="feedback-config.js?v=1"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

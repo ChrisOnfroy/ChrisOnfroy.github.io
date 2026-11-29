@@ -1,5 +1,5 @@
 const en = {
-  'feedback.title':'Feedback.','feedback.lead':'Share your experience. Once submitted, it will be visible to everyone.','feedback.open':'Leave a comment','feedback.formTitle':'Leave your comment','feedback.close':'Close comment form','feedback.name':'Your name','feedback.role':'Your role','feedback.roleHint':'E.g. Team Leader or Frontend Developer','feedback.msg':'Your feedback','feedback.public':'I understand my name, role and feedback will be published immediately.','feedback.submit':'Publish feedback','feedback.loading':'Loading feedback…','feedback.empty':'No feedback yet. Be the first to share your experience.','feedback.unavailable':'The public feedback board is not connected yet.','feedback.error':'Could not load feedback. Please try again later.','feedback.success':'Your feedback is now public.','feedback.submitError':'Could not publish your feedback. Please try again.',
+  'feedback.title':'Feedback.','feedback.lead':'Share your experience. It will appear once approved.','feedback.open':'Leave a comment','feedback.formTitle':'Leave your comment','feedback.close':'Close comment form','feedback.name':'Your name','feedback.role':'Your role','feedback.roleHint':'E.g. Team Leader or Frontend Developer','feedback.msg':'Your feedback','feedback.public':'I agree that my name, role and feedback may be published after approval.','feedback.submit':'Send feedback','feedback.loading':'Loading feedback…','feedback.empty':'No feedback yet. Be the first to share your experience.','feedback.unavailable':'The public feedback board is not connected yet.','feedback.error':'Could not load feedback. Please try again later.','feedback.success':'Thank you! Your comment will appear once approved.','feedback.submitError':'Could not send your feedback. Please try again.',
   'nav.edu':'Education',
   'exp.title':'Where I have worked.',
   'exp.role':'Backend Developer (College Trainee)',
@@ -64,8 +64,8 @@ Object.assign(es, {
   'feedback.empty':'Aún no hay feedback. Sé la primera persona en compartir su experiencia.',
   'feedback.unavailable':'El muro público de feedback aún no está conectado.',
   'feedback.error':'No se pudo cargar el feedback. Inténtalo más tarde.',
-  'feedback.success':'Tu feedback ya es público.',
-  'feedback.submitError':'No se pudo publicar tu feedback. Inténtalo de nuevo.'
+  'feedback.success':'¡Gracias! Tu comentario se verá cuando sea aprobado.',
+  'feedback.submitError':'No se pudo enviar tu comentario. Inténtalo de nuevo.'
 });
 Object.assign(en, {'live':'Live demo','alt.shot.firmeza':'Main screen of Firmeza','alt.shot.skillhub':'Main screen of SkillHub','alt.shot.classtrack':'Main screen of ClassTrack','alt.shot.emotians':'Main screen of Emotians','alt.shot.canchero':'Main screen of Canchero','alt.shot.tasks':'Main screen of Proyectandtask'});
 const dict = { es, en };
@@ -301,14 +301,13 @@ feedbackForm.addEventListener('submit', async event => {
       headers: {
         apikey: feedbackConfig.publishableKey,
         'Content-Type': 'application/json',
-        Prefer: 'return=representation'
+        Prefer: 'return=minimal'
       },
       body: JSON.stringify(payload)
     });
     if (!response.ok) throw new Error('Feedback submission failed');
-    const inserted = await response.json();
+    // El comentario queda pendiente: no se agrega a la lista hasta que sea aprobado
     feedbackForm.reset();
-    renderFeedback([...inserted, ...feedbackItems].slice(0, 50));
     setFeedbackStatus('feedback.success');
   } catch {
     setFeedbackStatus('feedback.submitError');
